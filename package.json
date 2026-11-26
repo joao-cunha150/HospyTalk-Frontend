@@ -1,0 +1,14 @@
+{
+  "name": "hospytalk-frontend",
+  "version": "1.5.0",
+  "description": "HospyTalk - interface web (HTML, CSS e JavaScript puros) - projeto acadêmico, Fundação Hospitalar Dr. Oswaldo Diesel",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/dev-server.js",
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

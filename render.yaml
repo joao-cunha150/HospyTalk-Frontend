@@ -1,0 +1,35 @@
+# Blueprint do Render (plano gratuito) para o FRONTEND do HospyTalk, publicado como Static Site.
+# New > Blueprint, apontando para este repositório. O backend fica em outro repositório (HospyTalk-Backend).
+# No criar do serviço, o Render pergunta API_URL: o endereço do backend publicado, sem barra final
+# (ex.: https://hospytalk-backend.onrender.com). O build gera dist/config.js com esse endereço.
+services:
+  - type: web
+    name: hospytalk-frontend
+    runtime: static
+    buildCommand: node scripts/build.js
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: API_URL
+        sync: false
+    # Rotas de tela (/login, /dashboard, /pesquisa/:setor, /tv-wall) devolvem a página principal.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    # Cabeçalhos de segurança. IMPORTANTE: troque o endereço em connect-src pelo do seu backend publicado
+    # (o build também imprime a CSP certa e a grava em dist/_headers, usada por Netlify e Cloudflare Pages).
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: same-origin
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://hospytalk-backend.onrender.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
